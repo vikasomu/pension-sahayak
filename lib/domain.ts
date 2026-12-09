@@ -1,0 +1,11 @@
+export const steps = ['INTAKE', 'FIELD_VISIT', 'ELIGIBILITY', 'DECISION'] as const;
+export const statuses = ['NEW', 'IN_REVIEW', 'RETURNED', 'APPROVED', 'REJECTED'] as const;
+export const pensions = ['OLD_AGE', 'WIDOW'] as const;
+export const decisions = ['APPROVE', 'REJECT', 'RETURN'] as const;
+export const docTypes = ['AADHAAR', 'AGE', 'INCOME', 'BANK', 'DEATH'] as const;
+export const checks = ['found', 'alone', 'face', 'originals', 'neighbor'] as const;
+export const fields = ['name', 'dob', 'address', 'bankLast4', 'income'] as const;
+export const correctionItems = [...docTypes, 'applicantName', 'dob', 'address', 'income', 'residency', 'otherPension', 'gender', 'bankLinked', 'bankSingle', 'bankDelhi'] as const;
+export const day = 86_400_000;
+export const requiredDocs = (type: typeof pensions[number]) => docTypes.filter(doc => doc !== 'DEATH' || type === 'WIDOW');
+export const isPending = (status: typeof statuses[number]) => status === 'NEW' || status === 'IN_REVIEW';

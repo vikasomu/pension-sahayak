@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+enum Role {
+  OFFICER
+  ADMIN
+}
+enum PensionType {
+  OLD_AGE
+  WIDOW
+}
+enum Status {
+  NEW
+  IN_REVIEW
+  RETURNED
+  APPROVED
+  REJECTED
+}
+enum Step {
+  INTAKE
+  FIELD_VISIT
+  ELIGIBILITY
+  DECISION
+}
+enum Action {
+  APPROVE
+  REJECT
+  RETURN
+}
+enum ExplanationSource {
+  AI
+  TEMPLATE
+}
+model User {
+  id String @id @default(cuid())
+  name String
+  username String @unique
+  passwordHash String
+  role Role
+  ward String?
+  assigned Application[]
+  audits AuditLog[]
+}
+model Application {
+  id String @id @default(cuid())
+  refNo String @unique
+  applicantName String
+  pensionType PensionType
+  dob DateTime?
+  gender String?
+  address String
+  ward String
+  delhiResidencyYears Int?
+  otherPension Boolean?
+  income Int?
+  bankLinked Boolean?
+  bankSingle Boolean?
+  bankDelhi Boolean?
+  status Status @default(NEW)
+  currentStep Step @default(INTAKE)
+  submittedAt DateTime
+  slaDueAt DateTime
+  assignedToId String
+  assignedTo User @relation(fields: [assignedToId], references: [id])
+  returnReason String?
+  resubmitted Boolean @default(false)
+  round Int @default(0)
+  version Int @default(0)
+  documents Document[]
+  fieldVisit FieldVisit?
+  eligibility EligibilityResult?
+  decisions Decision[]
+  audits AuditLog[]
+  @@index([ward, status, currentStep])
+}
+model Document {
+  id String @id @default(cuid())
+  applicationId String
+  application Application @relation(fields: [applicationId], references: [id])
+  type String
+  fileUrl String
+  extractedJson Json
+  confidenceJson Json
+  verified Boolean @default(false)
+  aiUsed Boolean @default(false)
+  @@unique([applicationId, type])
+}
+model FieldVisit {
+  id String @id @default(cuid())
+  applicationId String @unique
+  application Application @relation(fields: [applicationId], references: [id])
+  checklistJson Json
+  photoUrl String?
+  rawNote String
+  aiReportJson Json?
+  finalReportJson Json
+  startedAt DateTime
+  visitedAt DateTime
+}
+model EligibilityResult {
+  id String @id @default(cuid())
+  applicationId String @unique
+  application Application @relation(fields: [applicationId], references: [id])
+  resultsJson Json
+  overall String
+  aiExplanation String?
+  explanationSource ExplanationSource
+}
+model Decision {
+  id String @id @default(cuid())
+  applicationId String
+  application Application @relation(fields: [applicationId], references: [id])
+  decision Action
+  reason String
+  returnItemsJson Json
+  aiDraftMessage String?
+  finalMessage String
+  aiSuggestedDecision Action?
+  aiAccepted Boolean?
+  messageEdited Boolean?
+  decidedAt DateTime @default(now())
+  round Int
+  @@unique([applicationId, round])
+  @@index([decidedAt])
+}
+model AuditLog {
+  id String @id @default(cuid())
+  applicationId String
+  application Application @relation(fields: [applicationId], references: [id])
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  step Step
+  action String
+  aiSuggestionJson Json?
+  workerChoiceJson Json?
+  createdAt DateTime @default(now())
+  @@index([applicationId, createdAt])
+}
+model RateWindow {
+  key String @id
+  count Int
+  expiresAt DateTime
+  @@index([expiresAt])
+}

@@ -1,8 +1,10 @@
 # पेंशन सहायक · Pension Sahayak
 
-**Live demo** — Deployment pending. Local preview at [localhost:3017](http://localhost:3017).  
-**Demo accounts** — `officer1 / demo123` (Ward A), `officer2 / demo123` (Ward B), `admin / demo123` (all wards).  
-**Video walkthrough** — Add the recorded demo link here.
+**Live demo** — [pension-sahayak.vercel.app](https://pension-sahayak.vercel.app)
+
+**Demo accounts** — `officer1 / demo123` (Ward A), `officer2 / demo123` (Ward B), `admin / demo123` (all wards).
+
+**Video walkthrough** — [27-second walkthrough](https://pension-sahayak.vercel.app/demo.mp4)
 
 ### How to test in two minutes
 
@@ -27,7 +29,7 @@ flowchart LR
     F -->|Demo admin resubmits| A
 ```
 
-The queue ranks active cases, highlights time remaining and missing documents, and preserves completed decisions under History. Every case has its own timeline. [Screenshot slots](docs/screenshots/README.md)
+The queue ranks active cases, highlights time remaining and missing documents, and preserves completed decisions under History. Every case has its own timeline. [Demo screenshots](docs/screenshots/README.md)
 
 ## 3. Where AI helps
 
@@ -82,7 +84,7 @@ Pilot with five workers in one ward for four weeks. Measure two weeks of baselin
 - PostgreSQL and Prisma support versioned, transactional writes and an append-only audit trail. bcrypt hashes and signed HTTP-only cookies cover the demo login. HTTPS deployments set Secure cookies. Database-backed counters limit login and provider use.
 - Web Speech uses the browser's Hindi recognizer where supported, typically Chromium. Browser permissions and an internet connection may be needed. Typed notes are always available.
 - Server-side Gemini has an eight-second overall provider budget, one retry on transient failures, Zod validation and a mock fallback. The synthetic-only restriction also aligns with the Gemini free-tier data-use terms. [Gemini pricing and data-use details](https://ai.google.dev/gemini-api/docs/pricing.md)
-- The browser caps visit photos at 800 pixels on the longest edge and encodes JPEG at quality 0.7. PostgreSQL stores the resulting data URL. This is simple on a free database and uses more storage than binary storage. Sample documents live in the repository.
+- The browser caps visit photos at 800 pixels on the longest edge and encodes JPEG at quality 0.7. PostgreSQL stores the resulting data URL. This is simple on a free database and uses more storage than binary storage. Sample documents live in the repository. Pre-rendered PNG copies give Gemini the same text independently of the server’s font installation.
 - Vercel Hobby and Neon Free are the deployment targets. Hobby is for personal non-commercial use. Quota exhaustion may interrupt hosting or Gemini. Neon compute can pause while idle. Open the app before sharing to warm it up. [Vercel Hobby](https://vercel.com/docs/plans/hobby) · [Neon Free](https://neon.com/docs/introduction/plans)
 
 ## 8. Run locally and deploy
@@ -115,7 +117,7 @@ npm run build
 3. In [Google AI Studio](https://aistudio.google.com/apikey), create a key for a project with free quota. Confirm the current free model and its rate limits in your account. Start with `gemini-3.5-flash-lite`, which Google lists as the replacement for Gemini 2.5 Flash and offers on the Free Tier. [Google model deprecations](https://aistudio.google.com/docs/deprecations) · [Google pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite)
 4. Import the repository into a personal Vercel Hobby project, choose the Next.js preset and Node.js 22, and set `DATABASE_URL`, `DIRECT_URL`, a fresh `SESSION_SECRET`, `AI_PROVIDER=gemini`, `GEMINI_API_KEY`, the verified `GEMINI_MODEL`, and `APP_BASE_URL=https://YOUR-STABLE-DOMAIN.vercel.app` for Production. Use the exact origin without a trailing slash. For preview deployments set the matching preview origin or keep them outside reviewer testing.
 5. Deploy, warm the database by signing in and follow the two-minute smoke test. Check both officer wards, the English toggle, Insights, and a valid Gemini response. For the intentional extraction demonstration, use mock mode on a separate preview or disable the key on a disposable environment.
-6. Replace the live URL and video placeholder above, and add the screenshots in [the screenshot slots](docs/screenshots/README.md). Confirm rules against the gazette PDFs before considering a pilot with real records.
+6. Update the live URL and [demo screenshots](docs/screenshots/README.md) if the deployment changes. Resolve the rule discrepancies recorded above before considering a pilot with real records.
 
 ## 9. Project structure
 

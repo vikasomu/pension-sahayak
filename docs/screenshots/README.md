@@ -1,8 +1,8 @@
-# Screenshot slots
+# Demo screenshots
 
-| Image | Capture |
+| Screenshot | What it shows |
 | --- | --- |
-| `queue-hi.png` | Ward A queue at 360px, with an overdue badge and visible filters |
-| `intake-confidence.png` | PS-001 income extraction in mock mode before the officer corrects it |
-| `decision-modal.png` | Deterministic suggestion and officer choice in the confirmation modal |
-| `insights.png` | Ward-scoped metrics and the illustrative report-time baseline |
+| [Hindi priority queue](queue-hi.jpg) | Deadline badges, filters, and the next action for Ward A |
+| [Low-confidence extraction](intake-confidence.jpg) | PS-001 in mock mode, before the officer corrects the ₹100,000 suggestion |
+| [Decision modal](decision-modal.jpg) | The eligibility suggestion beside the officer’s proposed decision |
+| [Insights](insights.jpg) | Ward metrics and an illustrative report-time baseline |

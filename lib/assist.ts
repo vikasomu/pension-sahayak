@@ -1,6 +1,5 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import sharp from 'sharp';
 import type { z } from 'zod';
 import { runAI } from './ai';
 import { mockFor } from './ai/mock';
@@ -26,7 +25,7 @@ export async function assist(application: Case, userId: string, input: z.infer<t
     const mock = mockFor(fields, application.refNo === 'PS-001' && input.type === 'INCOME');
     const result = await runAI({ task: 'extractDocument', schema: extraction, mock, permit,
       call: async (provider, signal) => {
-        const image = provider === mock || !process.env.GEMINI_API_KEY ? '' : (await sharp(await readFile(join(process.cwd(), 'public', doc.fileUrl))).resize({ width: 760 }).png().toBuffer()).toString('base64');
+        const image = provider === mock || !process.env.GEMINI_API_KEY ? '' : (await readFile(join(process.cwd(), 'public', doc.fileUrl.replace(/\.svg$/, '.png')))).toString('base64');
         return provider.extractDocument(image, input.type, signal);
       } });
     return { ...result, token: result.data ? createReceipt({ task: 'extract', bind, source: result.source, data: result.data }) : null };

@@ -5,6 +5,6 @@ const config: NextConfig = {
   devIndicators: false,
   experimental: { agentUpgrade: false },
   turbopack: { root: process.cwd() },
-  outputFileTracingIncludes: { '/api/**/*': ['./public/samples/**/*.svg'] },
+  outputFileTracingIncludes: { '/api/**/*': ['./public/samples/**/*.png'] },
 };
 export default createNextIntlPlugin()(config);

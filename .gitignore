@@ -8,3 +8,4 @@ next-env.d.ts
 .cursor/
 AGENTS.md
 ?LAUDE.md
+.vercel

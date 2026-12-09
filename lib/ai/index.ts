@@ -22,7 +22,9 @@ export async function runAI<T>({
       let timer: ReturnType<typeof setTimeout> | undefined;
       try {
         const deadline = new Promise<never>((_, reject) => {
-          timer = setTimeout(() => { controller.abort(); reject(new ProviderError(true)); }, attempt === 0 ? Math.ceil(remaining * 0.65) : remaining);
+          // Reserve a short retry for a slow response. Fast transient failures leave most of the budget for the retry.
+          const firstAttemptBudget = remaining - Math.min(650, Math.floor(remaining * 0.35));
+          timer = setTimeout(() => { controller.abort(); reject(new ProviderError(true)); }, attempt === 0 ? firstAttemptBudget : remaining);
         });
         return complete(schema.parse(await Promise.race([call(primary, controller.signal), deadline])), 'gemini', false);
       } catch (error) {

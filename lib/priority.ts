@@ -9,5 +9,5 @@ export function priority(submittedAt: Date, dueAt: Date, missing: number, resubm
   const risk = remaining <= 5 * day;
   const days = Math.ceil(Math.abs(remaining) / day);
   return { score: pending + (overdue ? 12 : risk ? 6 : 0) + missing * 4 + (resubmitted ? 6 : 0),
-    pending, days, overdue, tone: overdue || missing > 0 ? 'urgent' : risk ? 'risk' : 'ok' };
+    pending, days, overdue, tone: (overdue || missing > 0 ? 'urgent' : risk ? 'risk' : 'ok') as 'urgent' | 'risk' | 'ok' };
 }

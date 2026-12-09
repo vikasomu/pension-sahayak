@@ -24,6 +24,16 @@ describe('AI fallback', () => {
     expect(method).toHaveBeenCalledTimes(attempts);
     expect(reply).toMatchObject({ source: 'mock', degraded: true, data: { message: expect.stringContaining(input.reason) } });
   });
+  it('uses mock without an outbound request when Gemini credentials are missing', async () => {
+    vi.stubEnv('GEMINI_API_KEY', '');
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      const response = await runAI({ ...options, primary: gemini });
+      expect(response).toMatchObject({ source: 'mock', degraded: true });
+      expect(fetchMock).not.toHaveBeenCalled();
+    } finally { vi.unstubAllGlobals(); vi.unstubAllEnvs(); }
+  });
   it('retries a Gemini 429 once and falls back', async () => {
     vi.stubEnv('GEMINI_API_KEY', 'test-key');
     const fetchMock = vi.fn(async () => new Response('{}', { status: 429 }));

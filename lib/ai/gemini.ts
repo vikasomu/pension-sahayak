@@ -9,7 +9,7 @@ const instruction = 'Respond with valid JSON only matching the given schema. Use
 async function generate(task: string, schema: string, input: unknown, signal: AbortSignal, image?: string) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new ProviderError(false);
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
     method: 'POST', signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
